@@ -739,7 +739,14 @@ aat run --skill-mode --fast <scenario>
   - **완료(2026-12-16)**: 아이콘 파일과 `plugin.json`의 `icon` 항목을 **함께** 들어냈습니다(`1.8.5`·번들 `80f39d8`·본체 `3d34a0f`, CI `49739678954` 통과). 둘 중 하나만 지우지 않은 이유는 **남는 쪽에 소비자가 없기** 때문입니다 — Claude Code는 적재 시 `icon`을 무시하고 `marketplace.json`은 그 파일을 가리킨 적이 없습니다. 번들은 추적 파일 **13개 전부 텍스트**가 되었고 `README.md`의 「그림 한 장을 싣는다」는 문장도 사실에 맞게 고쳤습니다. 같은 정책에 걸린 외부 게시자 세 곳(`wpgenius/wp-repo-standard#58`, `Digital-Process-Tools/claude-remember#1043`, `BigValue-Agent#5`)이 전부 같은 방법으로 풀었습니다
   - **하위 폴더로 피하는 길은 없습니다**: 플러그인을 하위 폴더로 옮기고 저장소 최상위에 아이콘을 두는 방법(`wpgenius`가 쓴 길)은 *"You can't change a submission's repository and folder after you submit"* 이므로 **제출 자체를 새로 해야** 합니다
   - **`claude plugin validate`는 이 부류의 증거가 아닙니다**: 거부된 판본들에 대해 매번 `✔ Validation passed`를 냈습니다. 지금은 예상된 `ICON_MISSING` 경고 하나만 남습니다
-  - **열린 것**: ① 포털 플러그인 페이지에서 **`Submit latest version`** 을 눌러 `80f39d8` 재스캔 시작(**대표님 브라우저에서만 가능**. 문서가 말하는 `Check for new commits` 단추는 **이 UI에 없습니다**. 안 눌러도 `업데이트` 행이 적은 대로 약 6시간마다 예약 검사가 새 커밋을 집어 갑니다). 볼 행은 **`Directory policy`** 하나입니다 ② D 문의를 포털로 보내기(같음). **`Appeal this decision`은 누르지 않습니다** — 사유 셋은 아래 AAT-130 절에 적어 두었습니다
+  - **완료(2026-12-16, 같은 날 두 번째)**: `1.8.5`가 **아이콘 소견은 통과**했고(진단이 맞았습니다) 대신 낱말 대조 검사 두 건에 걸렸습니다 — `Commands in the plugin's text` + `Files with commands or web addresses`. 포털이 지목한 파일은 셋이고 괄호가 부류를 알려 줍니다: `.gitignore (install)` / `package.json (install)` / `README.md (settings, credentials, hooks, or agents)`. `1.8.6`(번들 `efc1090`)으로 닫았습니다
+  - `1.8.6`에서 **`.gitignore`와 `package.json`은 고치지 않고 지웠습니다.** 둘 다 **지키는 대상이 없습니다** — `.gitignore`의 다섯 패턴은 AAT-130이 MCP 워크플로를 본체로 옮기면서 전부 잔해가 되었고(번들에 파이썬이 한 줄도 없습니다), `package.json`은 **npm에 게시된 적이 없는** 매니페스트라 「npx 설치 지원용」이라는 종합가이드의 설명이 **거짓**이었습니다. 번들은 추적 파일 **11개**입니다
+  - **`.gitignore`를 지우자 자격증명 파일 둘이 드러났습니다**(`.mcpregistry_github_token`·`.mcpregistry_registry_token`). 무시 규칙을 **`.git/info/exclude`** 로 옮겼습니다 — 추적되지 않으므로 **스캔 대상이 아니면서** 보호는 그대로입니다. 번들에 `.gitignore`를 되살리지 마십시오
+  - `1.8.6`의 README는 `claude plugin …` 셸 블록 **네 개**와 스킬 설정 경로 **둘**(`~/.claude/skills/awt`·`.claude/skills/awt`)을 내리고 산문 + 링크로 바꿨습니다. 등재되면 사용자는 **단추로 설치**하므로 등재본에서 그 명령들은 불필요합니다. `API key` 네 자리는 `AI provider account`로 고쳤습니다
+  - **공시 절(`What this plugin runs, sends, and fetches`)은 일부러 그대로 두었습니다.** 디렉터리가 요구한 투명성 문단이고, `/dev/tty`·감사 로그·`--auto-approve` 부재가 **그 문단이 공시하는 내용 자체**입니다. 같은 소견이 또 오면 포털 자신의 문장(*"If the plugin needs the text, say why in an appeal"*)을 따라 이의를 엽니다
+  - **★`claude plugin validate`가 디렉터리와 정반대를 요구합니다**(D 문의에 추가할 근거): 셸 블록을 내리자 검증기가 *"This README has no line that installs `ai-watch-tester` from a marketplace. Add the install line"* 라고 **되넣으라고 경고**합니다. 디렉터리는 그 줄 때문에 거부했습니다. 검증기 쪽은 경고이고 디렉터리 쪽은 거부이므로 **거부를 따릅니다**
+  - **★이의 신청 기록 정정(2026-12-16)**: 「한 번만 쓸 수 있다」는 **판본 단위**입니다. 화면 원문이 *"If you push a new version, this appeal will be closed **unless that version is refused for the same reasons. You can open a new appeal at that point**"* 라고 적고 있으므로, **먼저 고쳐 올리는 쪽에 손해가 없습니다** — 통과하면 이의가 필요 없고, 같은 사유로 또 거부되면 이의가 다시 열립니다. 같은 화면의 *"If you appeal a failed security scan…"* 은 **우리 경우가 아닙니다**(보안 스캔은 통과했고 걸린 것은 `Directory policy`입니다)
+  - **열린 것**: ① 포털 플러그인 페이지에서 **`Submit latest version`** 을 눌러 `efc1090` 재스캔 시작(**대표님 브라우저에서만 가능**. 문서가 말하는 `Check for new commits` 단추는 **이 UI에 없습니다**. 안 눌러도 `업데이트` 행이 적은 대로 약 6시간마다 예약 검사가 새 커밋을 집어 갑니다). 볼 행은 **`Directory policy`** 하나입니다 ② D 문의를 포털로 보내기(같음). **`Appeal this decision`은 누르지 않습니다** — 사유 셋은 아래 AAT-130 절에 적어 두었습니다
 
 ### ⛔ 번들에 로컬 MCP 서버를 되돌려 놓지 말 것 (AAT-130, 2026-11-06)
 
@@ -751,7 +758,7 @@ aat run --skill-mode --fast <scenario>
 
 **그런데 지금은 그 요건을 충족할 수 없습니다.** 대표님 확인(2026-12-16): **회사 명의로 소유한 도메인이 없고 전부 개인 명의**입니다. 작업 폴더 전수 검색으로도 법인 도메인을 찾지 못했습니다 — `janegong.com`은 자내공 **제품** 도메인(Cloudflare), `ailooplab.com`은 **타인 등록**(DNSPod/Tencent), `ailooplab.co.kr`은 **미등록**, 연락처는 Gmail 주소입니다. 어느 저장소에도 사업자 정보 표기(`사업자등록`·`통신판매업`)가 없어 **법인명과 대조할 웹사이트 자체가 없습니다.** 그러므로 **Verified는 지금 추구할 수 있는 길이 아니고, 로컬 MCP 서버를 번들에 되돌리는 근거도 되지 않습니다.**
 
-**`Appeal this decision`을 누르지 않는 사유가 셋입니다**: ㉮ 한 번만 쓸 수 있고(2027-06-15까지) ㉯ 새 판본을 올리면 닫히며(같은 사유로 다시 거부되지 않는 한) ㉰ **지면 Verified가 12개월 막힙니다** — 심사 조건이 *"in the past 12 months none of your listings was taken down and **no rejection was upheld on appeal**"* 이기 때문입니다. 지금 기록은 깨끗합니다(이의 신청 이력 0건). **`Withdraw submission`은 어떤 경우에도 누르지 않습니다** — *"The submission leaves your list and drops out of scanning and review, and nothing is published."*
+**`Appeal this decision`을 지금 누르지 않는 사유가 셋입니다**: ㉮ **판본 단위로** 한 번만 쓸 수 있고(2027-06-16까지) ㉯ 새 판본을 올리면 닫히되 **같은 사유로 다시 거부되면 새 이의를 열 수 있으므로**(화면 원문 확인, 2026-12-16) **고쳐서 올리는 쪽이 먼저입니다** ㉰ **지면 Verified가 12개월 막힙니다** — 심사 조건이 *"in the past 12 months none of your listings was taken down and **no rejection was upheld on appeal**"* 이기 때문입니다. 지금 기록은 깨끗합니다(이의 신청 이력 0건). **`Withdraw submission`은 어떤 경우에도 누르지 않습니다** — *"The submission leaves your list and drops out of scanning and review, and nothing is published."*
 
 그 결과 번들은 **스킬 전용**이 되었습니다(추적 파일 14개). 서버 파일의 정본은 본체의 `mcp/server.py`이고 사용자가 `claude mcp add`로 따로 등록합니다. **번들에 되돌려 놓으면 안 되는 것 네 가지** — `.mcp.json` / `plugin.json`의 인라인 `mcpServers` / `transport: stdio`인 `server.json` / 본체용 `.github/workflows/`. 플러그인 폴더가 저장소 최상위라 **추적되는 모든 파일이 스캔 대상이자 배포물**이기 때문입니다.
 
@@ -759,7 +766,7 @@ aat run --skill-mode --fast <scenario>
 
 **심사 중 푸시 금지는 해제되었습니다** — 거부가 떨어졌으므로 새 커밋을 올려야 재심사가 시작됩니다. 다만 번들 커밋은 **한 커밋·한 푸시**로 묶습니다(따로 올리면 플러그인 버전이 둘 생깁니다).
 
-판본은 **갈라졌습니다.** 번들(`plugin.json`·`marketplace.json`·`package.json`·`SKILL.md`)은 **`1.8.5`**(2026-12-16 기준), `server.json`은 `1.8.0`에 그대로 둡니다 — 후자는 **PyPI에 실제로 있는 판본**을 가리켜야 하고 `aat-devqa 1.8.5`는 없습니다. 시험 중 어느 것도 두 판본을 묶어 두지 않았음을 확인했습니다. 번들 판올림이 사용자에게 거짓 업데이트 알림을 내지도 않습니다 — CLI의 확인은 **릴리스 태그**를 읽고 매니페스트를 읽지 않습니다.
+판본은 **갈라졌습니다.** 번들(`plugin.json`·`marketplace.json`·`SKILL.md` — `package.json`은 `1.8.6`에서 삭제했습니다)은 **`1.8.6`**(2026-12-16 기준), `server.json`은 `1.8.0`에 그대로 둡니다 — 후자는 **PyPI에 실제로 있는 판본**을 가리켜야 하고 `aat-devqa 1.8.6`은 없습니다. 시험 중 어느 것도 두 판본을 묶어 두지 않았음을 확인했습니다. 번들 판올림이 사용자에게 거짓 업데이트 알림을 내지도 않습니다 — CLI의 확인은 **릴리스 태그**를 읽고 매니페스트를 읽지 않습니다.
 
 미결(본체만 건드리므로 언제든 진행 가능):
 1. **D 문의** — 위 세 문서의 어긋남을 들어 「Verified가 아닌 게시자는 문서가 지시한 경로를 어떻게 따라야 하는가」를 포털로 묻습니다. **대표님 브라우저에서만 가능**합니다
